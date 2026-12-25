@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arachnia – Interaktiver Grusel-Zoo</title>
+
+  <!-- Basis-Styles aus dem Zoo-Projekt (bei Bedarf später an Nacht/Grusel anpassen) -->
+  <link rel="stylesheet" href="zoo-styles.css" />
+</head>
+<body class="welt-keller">
+
+  <!-- Sichtbarer Hauptbereich (z-index: 1 liegt über Kulissen [0] und unter Bühne [1000]) -->
+  <main id="app" class="zoo-inhalt">
+    <header class="zoo-kopf">
+      <h1>🕷️ Arachnia – Schatten &amp; Netze</h1>
+      <p class="zoo-untertitel">
+        Separates Spin-off für Spinnen, Skorpione &amp; nächtliche Wesen.
+      </p>
+
+      <!-- Steuerleiste: Kulisse wählen, Gruppe starten, alles aufräumen -->
+      <div class="zoo-steuerleiste">
+        <label for="welt-auswahl">Kulisse:</label>
+        <select id="welt-auswahl" class="zoo-select" onchange="weltWechseln(this.value)">
+          <option value="keller">💡 Flackernder Keller</option>
+          <option value="nebelwald">🌫️ Nebelwald</option>
+          <option value="uvlabor">🟣 Schwarzlicht-Labor</option>
+        </select>
+
+        <label for="gruppen-auswahl">Gruppe:</label>
+        <select id="gruppen-auswahl" class="zoo-select" onchange="gruppeAuswaehlen(this)">
+          <option value="">— Gruppe wählen —</option>
+          <option value="alle_schatten">🕸️ Alle Schattenwesen</option>
+          <option value="abseiler">🧵 Faden-Lauerer</option>
+          <option value="uv_nacht">🔦 UV &amp; Skorpione</option>
+        </select>
+
+        <button type="button" class="zoo-button" onclick="allesAufraeumen()">
+          Bühne leeren
+        </button>
+      </div>
+    </header>
+
+    <!-- Hier erzeugt die Engine automatisch die Tier-Kacheln -->
+    <section id="tier-kacheln" class="tier-raster" aria-label="Kreaturen-Auswahl"></section>
+  </main>
+
+  <!-- =====================================================================
+       KONFIGURATION (Single Source of Truth für Kulissen & Gruppen)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. WELTEN_KONFIG
+         Schlüssel = value im <select id="welt-auswahl">
+         klasse    = CSS-Klasse auf <body> (null = Basis-Zustand ohne Extra)
+         ------------------------------------------------------------------- */
+      window.WELTEN_KONFIG = {
+        keller:    { klasse: 'welt-keller' },
+        nebelwald: { klasse: 'welt-nebelwald' },
+        uvlabor:   { klasse: 'welt-uvlabor' }
+      };
+
+      /* -------------------------------------------------------------------
+         2. GRUPPEN_KONFIG
+         namen  = exakte Namen aus window.KrabblerTiere
+         welt   = Schlüssel aus WELTEN_KONFIG
+         scroll = true, wenn beim Gruppenstart sanft nach unten gescrollt wird
+         ------------------------------------------------------------------- */
+      window.GRUPPEN_KONFIG = {
+        alle_schatten: {
+          namen: ['Schwarze Witwe', 'Schatten-Motte'],
+          welt: 'nebelwald',
+          scroll: true
+        },
+        abseiler: {
+          namen: ['Schwarze Witwe'],
+          welt: 'keller',
+          scroll: true
+        },
+        uv_nacht: {
+          namen: ['Schatten-Motte'],
+          welt: 'uvlabor',
+          scroll: true
+        }
+      };
+
+      var SCROLL_VERZOEGERUNG_MS = 220;
+
+      /**
+       * Entfernt alle bekannten Welt-Klassen von <body> und setzt die Ziel-Klasse.
+       * So können keine alten Kulissen-Klassen „kleben“ bleiben.
+       */
+      window.weltWechseln = function weltWechseln(weltKey) {
+        var map = window.WELTEN_KONFIG || {};
+        Object.keys(map).forEach(function (key) {
+          var klasse = map[key] && map[key].klasse;
+          if (klasse) document.body.classList.remove(klasse);
+        });
+
+        var zielKey = Object.prototype.hasOwnProperty.call(map, weltKey) ? weltKey : 'keller';
+        var neueKlasse = map[zielKey] && map[zielKey].klasse;
+        if (neueKlasse) document.body.classList.add(neueKlasse);
+
+        var selectEl = document.getElementById('welt-auswahl');
+        if (selectEl) selectEl.value = zielKey;
+      };
+
+      function zumKulissenBlickScrollen() {
+        var zielY = Math.max(
+          document.documentElement.scrollHeight,
+          document.body.scrollHeight
+        );
+        setTimeout(function () {
+          try {
+            window.scrollTo({ top: zielY, behavior: 'smooth' });
+          } catch (e) {
+            window.scrollTo(0, zielY);
+          }
+        }, SCROLL_VERZOEGERUNG_MS);
+      }
+
+      /**
+       * Startet eine vordefinierte Gruppe aus GRUPPEN_KONFIG.
+       */
+      window.gruppeAuswaehlen = function gruppeAuswaehlen(selectEl) {
+        var wahl = selectEl && selectEl.value;
+        if (!wahl) return;
+
+        var gruppe = window.GRUPPEN_KONFIG && window.GRUPPEN_KONFIG[wahl];
+        if (gruppe) {
+          window.weltWechseln(gruppe.welt);
+          if (typeof window.starteKrabblerGruppe === 'function') {
+            window.starteKrabblerGruppe(gruppe.namen);
+          }
+          if (gruppe.scroll) zumKulissenBlickScrollen();
+        }
+
+        selectEl.value = '';
+      };
+
+      window.allesAufraeumen = function allesAufraeumen() {
+        if (typeof window.stoppeAlleKrabbler === 'function') {
+          window.stoppeAlleKrabbler();
+        }
+      };
+    })();
+  </script>
+
+  <!-- =====================================================================
+       MODULE (Reihenfolge ist wichtig!)
+       1. Beschreibungen
+       2. Engine (Core)
+       3. Kulissen-Skripte (später einhängen)
+       4. Tier-/Kreaturen-Skripte (später einhängen)
+       5. Floating-Menü (immer zuletzt)
+       ===================================================================== -->
+  <script src="tier-beschreibungen.js"></script>
+  <script src="krabbler-engine.js"></script>
+
+  <!-- Hier später einhängen:
+  <script src="kulisse-keller.js"></script>
+  <script src="tier-schwarze-witwe.js"></script>
+  -->
+
+  <script src="floating-menu.js"></script>
+</body>
+</html>
+
