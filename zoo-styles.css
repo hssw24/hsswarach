@@ -1,35 +1,5 @@
-/* =========================================================================
-   ZOO-STYLES.CSS — Arachnia Spin-off (sauberer Kontrast & Kulissen-Sicht)
-   ========================================================================= */
+/* zoo-styles.css — Komplette Fassung für Arachnia (1:1 ersetzen) */
 
-:root {
-  --puffer-unten-kulisse: 555vh; /* z. B. 55vh, 70vh oder 420px */
-
-  /* Farb-Variablen (zentral anpassbar) */
-  --arachnia-bg-seite: #09090b;
-  --arachnia-karte-bg: rgba(15, 15, 20, 0.72);
-  --arachnia-karte-rand: rgba(244, 63, 94, 0.35);
-  --arachnia-text-haupt: #f8fafc;
-  --arachnia-text-gedaempft: #e2e8f0;
-  --arachnia-text-meta: #cbd5e1;
-
-  /* Button- & Steuerfeld-Variablen */
-  --btn-bg: rgba(24, 24, 27, 0.92);
-  --btn-bg-hover: rgba(39, 39, 42, 0.96);
-  --btn-border: rgba(244, 63, 94, 0.65);
-  --btn-border-hover: #fb7185;
-  --btn-text: #f8fafc;
-  --btn-glow: rgba(244, 63, 94, 0.35);
-
-  /* Layout-Variablen */
-  --radius-karte: 16px;
-  --radius-btn: 10px;
-  --abstand-seite: 16px;
-}
-
-/* =========================================================================
-   1. GRUNDGERÜST & KULISSEN-DURCHLÄSSIGKEIT
-   ========================================================================= */
 *,
 *::before,
 *::after {
@@ -41,28 +11,26 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background-color: var(--arachnia-bg-seite);
-  color: var(--arachnia-text-haupt);
+  background: #09090b;
+  color: #f8fafc;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   overflow-x: hidden;
 }
 
-/* Haupt-Container darf eigene Kulissen nicht komplett zusperren */
+/* Hauptbereich durchlässig halten & Platz unten für die Kulisse lassen */
 #app,
 main,
 .zoo-container {
   position: relative;
   z-index: 2;
-  background: transparent !important;
+  background: transparent;
   max-width: 960px;
   margin: 0 auto;
-  padding: var(--abstand-seite);
+  padding: 16px 16px 65vh;
 }
 
-/* =========================================================================
-   2. KOPFBEREICH & STEUERLEISTE (kein Überlappen auf schmalen Displays)
-   ========================================================================= */
+/* Kopf & Steuerleiste */
 header,
 .kopf-bereich {
   position: relative;
@@ -76,8 +44,7 @@ header h1,
   position: relative;
   z-index: 6;
   margin: 0 0 8px;
-  color: var(--arachnia-text-haupt);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
 }
 
 .steuerleiste,
@@ -98,15 +65,13 @@ header h1,
   gap: 5px;
   flex: 1 1 200px;
   min-width: 0;
-  color: var(--arachnia-text-gedaempft);
   font-size: 0.9rem;
   font-weight: 600;
+  color: #e2e8f0;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
 }
 
-/* =========================================================================
-   3. BUTTONS & SELECT-FELDER (einheitliches Dunkel-Rosa-Lifting)
-   ========================================================================= */
+/* Buttons & Dropdowns einheitlich */
 button,
 .zoo-button,
 .tier-karte button,
@@ -118,17 +83,17 @@ select,
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  background: var(--btn-bg);
-  color: var(--btn-text);
-  border: 1px solid var(--btn-border);
-  border-radius: var(--radius-btn);
+  background: rgba(24, 24, 27, 0.92);
+  color: #f8fafc;
+  border: 1px solid rgba(244, 63, 94, 0.65);
+  border-radius: 10px;
   padding: 10px 14px;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   touch-action: manipulation;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-  transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .tier-karte button {
@@ -140,9 +105,9 @@ button:hover,
 .zoo-button:hover,
 .tier-karte button:hover,
 select:hover {
-  background: var(--btn-bg-hover);
-  border-color: var(--btn-border-hover);
-  box-shadow: 0 0 18px var(--btn-glow);
+  background: rgba(39, 39, 42, 0.96);
+  border-color: #fb7185;
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.35);
 }
 
 button:active,
@@ -155,13 +120,11 @@ button:focus-visible,
 .zoo-button:focus-visible,
 .tier-karte button:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--btn-border-hover);
+  outline: 2px solid #fb7185;
   outline-offset: 2px;
 }
 
-/* =========================================================================
-   4. KACHELRASTER & TIER-KARTEN (klarer Kontrast + Kulisse schimmert durch)
-   ========================================================================= */
+/* Kacheln */
 #tier-kacheln,
 .kachel-raster {
   display: grid;
@@ -171,6 +134,15 @@ select:focus-visible {
   z-index: 3;
 }
 
+#tier-kacheln::after,
+.kachel-raster::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 70vh;
+  pointer-events: none;
+}
+
+
 .tier-karte {
   display: flex;
   flex-direction: column;
@@ -178,9 +150,9 @@ select:focus-visible {
   justify-content: space-between;
   gap: 12px;
   padding: 20px 18px;
-  border-radius: var(--radius-karte);
-  background: var(--arachnia-karte-bg);
-  border: 1px solid var(--arachnia-karte-rand);
+  border-radius: 16px;
+  background: rgba(15, 15, 20, 0.78);
+  border: 1px solid rgba(244, 63, 94, 0.35);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
@@ -190,22 +162,40 @@ select:focus-visible {
 .tier-karte h2,
 .tier-karte h3 {
   margin: 0;
-  color: var(--arachnia-text-haupt);
   font-size: 1.25rem;
-  letter-spacing: 0.01em;
+  color: #f8fafc;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
 .tier-karte p {
   margin: 0;
-  color: var(--arachnia-text-gedaempft);
   font-size: 0.98rem;
+  color: #e2e8f0;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
 }
 
-/* =========================================================================
-   5. BÜHNE & SCHWEBENDE MENÜS (Klick-Durchlässigkeit sauber trennen)
-   ========================================================================= */
+/* Keller-Lichtkegel & saubere Kulissen-Trennung */
+body.welt-keller .nebelwald-kulisse,
+body.welt-keller .nebel-mond,
+body.welt-keller .nebel-bank {
+  display: none !important;
+}
+
+body.welt-keller::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 18%,
+    rgba(254, 243, 199, 0.52),
+    rgba(245, 158, 11, 0.20) 36%,
+    transparent 70%
+  );
+}
+
+/* Bühne für die Tiere */
 #krabbler-buehne {
   position: fixed;
   inset: 0;
@@ -218,45 +208,12 @@ select:focus-visible {
   pointer-events: auto;
 }
 
-#app,
-main,
-.zoo-container {
-  padding-bottom: var(--puffer-unten-kulisse);
+/* Hellblaues Quadrat beim Antippen der Spinnen entfernen */
+.krabbler-instanz,
+.krabbler-instanz * {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  outline: none;
 }
 
-#tier-kacheln::after,
-.kachel-raster::after {
-  content: "";
-  grid-column: 1 / -1;
-  height: var(--puffer-unten-kulisse);
-  pointer-events: none;
-}
-/* Aktive Kulisse sauber über inaktive legen & Lichtkegel sichtbar halten */
-body:not(.welt-keller) .keller-kulisse,
-body:not(.welt-keller) .keller-kabel,
-body:not(.welt-keller) .keller-birne,
-body:not(.welt-keller) .keller-wand {
-  display: none;
-}
-
-body.welt-keller .nebelwald-kulisse,
-body.welt-keller .nebel-mond,
-body.welt-keller .nebel-bank {
-  display: none;
-}
-
-body.welt-keller .keller-kulisse {
-  position: fixed;
-  inset: 0;
-  z-index: 1; /* unter #app (z-index: 2), aber über body */
-  pointer-events: none;
-}
-
-/* Falls der Kegel als ::before / ::after auf keller-kulisse oder keller-birne liegt */
-body.welt-keller .keller-kulisse::before,
-body.welt-keller .keller-kulisse::after,
-body.welt-keller .keller-birne::before,
-body.welt-keller .keller-birne::after {
-  pointer-events: none;
-  z-index: 1;
-}
