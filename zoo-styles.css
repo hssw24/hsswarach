@@ -231,3 +231,32 @@ main,
   height: var(--puffer-unten-kulisse);
   pointer-events: none;
 }
+/* Aktive Kulisse sauber über inaktive legen & Lichtkegel sichtbar halten */
+body:not(.welt-keller) .keller-kulisse,
+body:not(.welt-keller) .keller-kabel,
+body:not(.welt-keller) .keller-birne,
+body:not(.welt-keller) .keller-wand {
+  display: none;
+}
+
+body.welt-keller .nebelwald-kulisse,
+body.welt-keller .nebel-mond,
+body.welt-keller .nebel-bank {
+  display: none;
+}
+
+body.welt-keller .keller-kulisse {
+  position: fixed;
+  inset: 0;
+  z-index: 1; /* unter #app (z-index: 2), aber über body */
+  pointer-events: none;
+}
+
+/* Falls der Kegel als ::before / ::after auf keller-kulisse oder keller-birne liegt */
+body.welt-keller .keller-kulisse::before,
+body.welt-keller .keller-kulisse::after,
+body.welt-keller .keller-birne::before,
+body.welt-keller .keller-birne::after {
+  pointer-events: none;
+  z-index: 1;
+}
