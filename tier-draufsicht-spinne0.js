@@ -7,8 +7,11 @@ window.KrabblerTiere = window.KrabblerTiere || [];
      1. KONFIGURATION (Schwarmgröße, Tempo, Draufsicht & Farben)
      ===================================================================== */
   var KONFIG = {
-    name: 'Schatten-Spinne',
-    anzahl: 15,//5
+    scrollVorStart: true,        
+    scrollPufferPx: 260,      
+    startVerzoegerungMs: 550, 
+    name: 'Schatten-Spinne Rose 🌹',
+    anzahl: 5,//5
     groesse: 64,//74
     tempo: 120,
     panikTempo: 410,
@@ -86,6 +89,10 @@ window.KrabblerTiere = window.KrabblerTiere || [];
   stylesEinfuegen();
 
   window.KrabblerTiere.push({
+    scrollVorStart: KONFIG.scrollVorStart,
+    scrollPufferPx: KONFIG.scrollPufferPx,
+    startVerzoegerungMs: KONFIG.startVerzoegerungMs,
+
     name: KONFIG.name,
     anzahl: KONFIG.anzahl,
     groesse: KONFIG.groesse,

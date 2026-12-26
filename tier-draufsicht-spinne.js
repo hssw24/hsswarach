@@ -8,7 +8,7 @@ window.KrabblerTiere = window.KrabblerTiere || [];
      ===================================================================== */
   var KONFIG = {
     name: 'Schatten-Spinne',
-    anzahl: 15,
+    anzahl: 1,
     groesse: 64,
     tempo: 125,
     panikTempo: 430,
