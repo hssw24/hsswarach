@@ -314,8 +314,69 @@
   };
 
   window.starteKrabblerTier = function starteKrabblerTier(name) {
+    
       var startTimer = 0;
 
+  window.starteKrabblerTier = function starteKrabblerTier(name) {
+    var liste = window.KrabblerTiere || [];
+    var tier = liste.find(function (t) { return t.name === name; });
+    if (!tier) return;
+
+    // Vorherigen Timer und ggf. hängende Reste sauber abbrechen
+    if (startTimer) {
+      clearTimeout(startTimer);
+      startTimer = 0;
+    }
+
+    var verzoegerung = Math.max(0, Number(tier.startVerzoegerungMs) || 0);
+    var scrollDauerPufferMs = 0;
+
+    if (tier.scrollVorStart) {
+      var puffer = Math.max(120, Number(tier.scrollPufferPx) || 240);
+      var appEl = document.getElementById('app');
+      if (appEl) {
+        appEl.style.paddingBottom = puffer + 'px';
+      }
+
+      // Höhe erst nach dem Padding neu messen
+      var zielY = Math.max(
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight
+      ) - window.innerHeight;
+      zielY = Math.max(0, zielY);
+
+      var distanz = Math.abs(zielY - window.scrollY);
+
+      try {
+        window.scrollTo({ top: zielY, behavior: 'smooth' });
+      } catch (e) {
+        window.scrollTo(0, zielY);
+      }
+
+      // Grobe Wartezeit, bis ein Smooth-Scroll auf Mobilgeräten fast unten ist
+      scrollDauerPufferMs = distanz > 40 ? Math.min(650, Math.round(distanz * 0.35)) : 0;
+    }
+
+    function spawn() {
+      startTimer = 0;
+      var anzahl = Math.max(1, tier.anzahl || 1);
+      for (var i = 0; i < anzahl; i++) {
+        erstelleInstanz(tier, i);
+      }
+    }
+
+    var gesamtWartezeit = Math.max(verzoegerung, scrollDauerPufferMs);
+    if (gesamtWartezeit > 0) {
+      startTimer = setTimeout(spawn, gesamtWartezeit);
+    } else {
+      spawn();
+    }
+  };
+
+    
+    /*
+      var startTimer = 0;
+window.stoppeAlleKrabbler//nei
   window.starteKrabblerTier = function starteKrabblerTier(name) {
     var liste = window.KrabblerTiere || [];
     var tier = liste.find(function (t) { return t.name === name; });
