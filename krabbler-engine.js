@@ -463,10 +463,19 @@ window.stoppeAlleKrabbler//nei
       var button = document.createElement('button');
       button.type = 'button';
       button.textContent = 'Loslassen (' + (tier.anzahl || 1) + '×)';
+      
+      button.addEventListener('pointerdown', function () {
+        console.log('[Arachnia] Button pointerdown:', tier.name);
+      });
+      button.addEventListener('click', function () {
+        console.log('[Arachnia] Button click:', tier.name);
+        window.starteKrabblerTier(tier.name);
+      });
+/*
       button.addEventListener('click', function () {
         window.starteKrabblerTier(tier.name);
       });
-
+*/
       karte.appendChild(titel);
       karte.appendChild(beschreibung);
       karte.appendChild(button);
