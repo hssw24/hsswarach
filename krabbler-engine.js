@@ -314,6 +314,50 @@
   };
 
   window.starteKrabblerTier = function starteKrabblerTier(name) {
+      var startTimer = 0;
+
+  window.starteKrabblerTier = function starteKrabblerTier(name) {
+    var liste = window.KrabblerTiere || [];
+    var tier = liste.find(function (t) { return t.name === name; });
+    if (!tier) return;
+
+    if (startTimer) {
+      clearTimeout(startTimer);
+      startTimer = 0;
+    }
+
+    var verzoegerung = Math.max(0, Number(tier.startVerzoegerungMs) || 0);
+
+    // Optional: freien Bereich unten schaffen & sanft hinscrollen
+    if (tier.scrollVorStart) {
+      var puffer = Math.max(120, Number(tier.scrollPufferPx) || 240);
+      var appEl = document.getElementById('app');
+      if (appEl) {
+        appEl.style.paddingBottom = puffer + 'px';
+      }
+      var zielY = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      try {
+        window.scrollTo({ top: zielY, behavior: 'smooth' });
+      } catch (e) {
+        window.scrollTo(0, zielY);
+      }
+    }
+
+    function spawn() {
+      var anzahl = Math.max(1, tier.anzahl || 1);
+      for (var i = 0; i < anzahl; i++) {
+        erstelleInstanz(tier, i);
+      }
+    }
+
+    if (verzoegerung > 0) {
+      startTimer = setTimeout(spawn, verzoegerung);
+    } else {
+      spawn();
+    }
+  };
+
+    /*
     var liste = window.KrabblerTiere || [];
     var tier = liste.find(function (t) { return t.name === name; });
     if (!tier) return;
@@ -321,11 +365,12 @@
     var anzahl = Math.max(1, tier.anzahl || 1);
     for (var i = 0; i < anzahl; i++) {
       erstelleInstanz(tier, i);
-    }
+    }*/
   };
 
   window.starteKrabblerGruppe = function starteKrabblerGruppe(namenListe) {
     window.stoppeAlleKrabbler();
+    if (startTimer) { clearTimeout(startTimer); startTimer = 0; } // Ergänzung 
     if (!Array.isArray(namenListe)) return;
     namenListe.forEach(function (name) {
       window.starteKrabblerTier(name);
