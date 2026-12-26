@@ -1,226 +1,233 @@
-/* =====================================================================
-   ZOO-STYLES.CSS
-   Zentrale Gestaltung für den Interaktiven Bildschirm-Zoo.
-   Wird in ineu.html über <link rel="stylesheet" href="zoo-styles.css"> geladen.
-   ===================================================================== */
+/* =========================================================================
+   ZOO-STYLES.CSS — Arachnia Spin-off (sauberer Kontrast & Kulissen-Sicht)
+   ========================================================================= */
 
 :root {
-  --bg: #f4f7f6;
-  --card: rgba(255, 255, 255, 0.72);
-  --card-border: rgba(255, 255, 255, 0.85);
-  --text: #1e293b;
-  --muted: #64748b;
-  --accent: #10b981;
-  --accent-hover: #059669;
+  --puffer-unten-kulisse: 555vh; /* z. B. 55vh, 70vh oder 420px */
+
+  /* Farb-Variablen (zentral anpassbar) */
+  --arachnia-bg-seite: #09090b;
+  --arachnia-karte-bg: rgba(15, 15, 20, 0.72);
+  --arachnia-karte-rand: rgba(244, 63, 94, 0.35);
+  --arachnia-text-haupt: #f8fafc;
+  --arachnia-text-gedaempft: #e2e8f0;
+  --arachnia-text-meta: #cbd5e1;
+
+  /* Button- & Steuerfeld-Variablen */
+  --btn-bg: rgba(24, 24, 27, 0.92);
+  --btn-bg-hover: rgba(39, 39, 42, 0.96);
+  --btn-border: rgba(244, 63, 94, 0.65);
+  --btn-border-hover: #fb7185;
+  --btn-text: #f8fafc;
+  --btn-glow: rgba(244, 63, 94, 0.35);
+
+  /* Layout-Variablen */
+  --radius-karte: 16px;
+  --radius-btn: 10px;
+  --abstand-seite: 16px;
 }
 
-/* Farbvariablen, wenn der Nachtmodus (Klasse "nachtmodus" auf <body>) aktiv ist */
-body.nachtmodus {
-  --bg: #0b132b;
-  --card: rgba(28, 37, 65, 0.75);
-  --card-border: rgba(111, 255, 233, 0.18);
-  --text: #f8fafc;
-  --muted: #94a3b8;
+/* =========================================================================
+   1. GRUNDGERÜST & KULISSEN-DURCHLÄSSIGKEIT
+   ========================================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  /* Unten genug Platz lassen, damit die Wiese und Tiere nicht alles verdecken */
-  padding: 24px 16px 700px;
-  font-family: system-ui, -apple-system, sans-serif;
-  background-color: var(--bg);
-  color: var(--text);
-  transition: background-color 0.6s ease, color 0.5s ease;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--arachnia-bg-seite);
+  color: var(--arachnia-text-haupt);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
 }
 
-.container {
+/* Haupt-Container darf eigene Kulissen nicht komplett zusperren */
+#app,
+main,
+.zoo-container {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
   max-width: 960px;
   margin: 0 auto;
+  padding: var(--abstand-seite);
+}
+
+/* =========================================================================
+   2. KOPFBEREICH & STEUERLEISTE (kein Überlappen auf schmalen Displays)
+   ========================================================================= */
+header,
+.kopf-bereich {
   position: relative;
-  z-index: 1;
-}
-
-header {
+  z-index: 5;
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
-h1 {
+header h1,
+.kopf-bereich h1 {
+  position: relative;
+  z-index: 6;
   margin: 0 0 8px;
-  font-size: 1.85rem;
+  color: var(--arachnia-text-haupt);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
 }
 
-p.subtitle {
-  margin: 0;
-  color: var(--muted);
-  font-size: 1rem;
-}
-
-/* Sternenhimmel & Vollmond (nur sichtbar, wenn body.nachtmodus gesetzt ist) */
-#nacht-himmel {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  transition: opacity 0.8s ease;
-  overflow: hidden;
-}
-
-body.nachtmodus #nacht-himmel {
-  opacity: 1;
-}
-
-.vollmond {
-  position: absolute;
-  top: 32px;
-  right: 8%;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fef9c3, #fde047 65%, #eab308 100%);
-  box-shadow: 0 0 35px 10px rgba(253, 224, 71, 0.35);
-}
-
-.stern-punkt {
-  position: absolute;
-  background: #ffffff;
-  border-radius: 50%;
-  animation: sternFunkeln 2.5s infinite alternate ease-in-out;
-}
-
-@keyframes sternFunkeln {
-  from { opacity: 0.25; transform: scale(0.8); }
-  to   { opacity: 1; transform: scale(1.2); }
-}
-
-/* Schneefall-Ebene: liegt über dem Hintergrund, aber unter den Tieren */
-#schnee-container {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 900;
-  overflow: hidden;
-}
-
-.schneeflocke {
-  position: absolute;
-  top: -15px;
-  background: #ffffff;
-  border-radius: 50%;
-  box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
-  animation: schneeFallen linear forwards;
-}
-
-@keyframes schneeFallen {
-  to { transform: translateY(105vh) translateX(var(--drift)); }
-}
-
-/* Werkzeugleiste & Buttons */
-.toolbar {
+.steuerleiste,
+.kopf-controls,
+.controls-row {
   display: flex;
-  justify-content: center;
-  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 28px;
+  align-items: stretch;
+  gap: 10px;
+  margin: 14px 0 20px;
 }
 
-button {
-  border: none;
-  border-radius: 10px;
-  padding: 10px 16px;
-  font-size: 0.92rem;
+.steuerleiste label,
+.kopf-controls label,
+.controls-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1 1 200px;
+  min-width: 0;
+  color: var(--arachnia-text-gedaempft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
+}
+
+/* =========================================================================
+   3. BUTTONS & SELECT-FELDER (einheitliches Dunkel-Rosa-Lifting)
+   ========================================================================= */
+button,
+.zoo-button,
+.tier-karte button,
+select,
+.welt-select,
+.gruppe-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-btn);
+  padding: 10px 14px;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.1s, background-color 0.15s, box-shadow 0.15s;
+  touch-action: manipulation;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
 
-button:active {
+.tier-karte button {
+  width: auto;
+  min-width: 170px;
+}
+
+button:hover,
+.zoo-button:hover,
+.tier-karte button:hover,
+select:hover {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+  box-shadow: 0 0 18px var(--btn-glow);
+}
+
+button:active,
+.zoo-button:active,
+.tier-karte button:active {
   transform: scale(0.96);
 }
 
-.btn-random { background-color: #3b82f6; color: white; }
-.btn-random:hover { background-color: #2563eb; }
-
-.btn-parade { background-color: #8b5cf6; color: white; }
-.btn-parade:hover { background-color: #7c3aed; }
-
-.btn-tool { background-color: rgba(226, 232, 240, 0.9); color: #1e293b; }
-.btn-tool:hover { background-color: #cbd5e1; }
-
-body.nachtmodus .btn-tool {
-  background-color: rgba(51, 65, 85, 0.85);
-  color: #f8fafc;
+button:focus-visible,
+.zoo-button:focus-visible,
+.tier-karte button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--btn-border-hover);
+  outline-offset: 2px;
 }
 
-.zoo-select {
-  border: none;
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  font-family: inherit;
-  background-color: #8b5cf6;
-  color: white;
-  cursor: pointer;
-  outline: none;
-}
-
-.zoo-select:hover { background-color: #7c3aed; }
-.welt-select { background-color: #0284c7; }
-.welt-select:hover { background-color: #0369a1; }
-
-/* Unauffälliger Seitenzähler unter der Toolbar */
-.zaehler-box {
-  font-size: 11px;
-  color: var(--muted);
-  opacity: 0.75;
-  margin-bottom: 12px;
-  text-align: center;
-}
-
-/* Kartenraster für alle Tiere */
-.zoo-grid {
+/* =========================================================================
+   4. KACHELRASTER & TIER-KARTEN (klarer Kontrast + Kulisse schimmert durch)
+   ========================================================================= */
+#tier-kacheln,
+.kachel-raster {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
+  position: relative;
+  z-index: 3;
 }
 
 .tier-karte {
-  background: var(--card);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border-radius: 16px;
-  padding: 18px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 18px;
+  border-radius: var(--radius-karte);
+  background: var(--arachnia-karte-bg);
+  border: 1px solid var(--arachnia-karte-rand);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
   text-align: center;
-  border: 1px solid var(--card-border);
-  transition: background-color 0.5s ease, border-color 0.5s ease;
 }
 
-.vorschau-box {
-  width: 72px;
-  height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-  background: rgba(248, 250, 252, 0.85);
-  border-radius: 50%;
-  padding: 10px;
+.tier-karte h2,
+.tier-karte h3 {
+  margin: 0;
+  color: var(--arachnia-text-haupt);
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
-.vorschau-box svg {
-  width: 56px;
-  height: 56px;
-  overflow: visible;
+.tier-karte p {
+  margin: 0;
+  color: var(--arachnia-text-gedaempft);
+  font-size: 0.98rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
 }
 
-.tier-name { font-size: 1.12rem; font-weight: 700; margin: 0 0 6px; }
-.tier-info { font-size: 0.84rem; color: var(--muted); margin: 0 0 16px; line-height: 1.4; flex-grow: 1; }
-.btn-start { width: 100%; background-color: var(--accent); color: white; }
-.btn-start:hover { background-color: var(--accent-hover); }
+/* =========================================================================
+   5. BÜHNE & SCHWEBENDE MENÜS (Klick-Durchlässigkeit sauber trennen)
+   ========================================================================= */
+#krabbler-buehne {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  overflow: hidden;
+}
 
+.krabbler-instanz {
+  pointer-events: auto;
+}
+
+#app,
+main,
+.zoo-container {
+  padding-bottom: var(--puffer-unten-kulisse);
+}
+
+#tier-kacheln::after,
+.kachel-raster::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: var(--puffer-unten-kulisse);
+  pointer-events: none;
+}

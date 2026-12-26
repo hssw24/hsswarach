@@ -317,12 +317,12 @@
     
       var startTimer = 0;
 
-  window.starteKrabblerTier = function starteKrabblerTier(name) {
-    console.log('[Arachnia] Klick auf starteKrabblerTier:', name, 'scrollY:', window.scrollY);
+  /*window.starteKrabblerTier = function starteKrabblerTier(name) {*/
+    //console.log('[Arachnia] Klick auf starteKrabblerTier:', name, 'scrollY:', window.scrollY);
     var liste = window.KrabblerTiere || [];
     var tier = liste.find(function (t) { return t.name === name; });
     if (!tier) {
-      console.log('[Arachnia] Tier nicht gefunden:', name);
+      //console.log('[Arachnia] Tier nicht gefunden:', name);
       return;
     }
     // Vorherigen Timer und ggf. hängende Reste sauber abbrechen
@@ -363,7 +363,7 @@
     function spawn() {
       startTimer = 0;
       var anzahl = Math.max(1, tier.anzahl || 1);
-      console.log('[Arachnia] Spawn läuft jetzt für:', name, 'Anzahl:', anzahl);
+      //console.log('[Arachnia] Spawn läuft jetzt für:', name, 'Anzahl:', anzahl);
       for (var i = 0; i < anzahl; i++) {
         erstelleInstanz(tier, i);
       }
@@ -374,7 +374,7 @@
       startTimer = setTimeout(spawn, gesamtWartezeit);
     } else {
       spawn();
-    }
+    
   };
 
     
@@ -465,10 +465,10 @@ window.stoppeAlleKrabbler//nei
       button.textContent = 'Loslassen (' + (tier.anzahl || 1) + '×)';
       
       button.addEventListener('pointerdown', function () {
-        console.log('[Arachnia] Button pointerdown:', tier.name);
+        //console.log('[Arachnia] Button pointerdown:', tier.name);
       });
       button.addEventListener('click', function () {
-        console.log('[Arachnia] Button click:', tier.name);
+        //console.log('[Arachnia] Button click:', tier.name);
         window.starteKrabblerTier(tier.name);
       });
 /*
