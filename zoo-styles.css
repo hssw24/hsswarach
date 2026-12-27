@@ -181,6 +181,46 @@ body.welt-keller .nebel-bank {
   display: none !important;
 }
 
+
+/* Keller-Lichtkegel: leichtes Flackern + kurzer Reflex unten */
+@keyframes kellerFlackern {
+  0%, 100% {
+    opacity: 1;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(254, 243, 199, 0.52), rgba(245, 158, 11, 0.20) 36%, transparent 70%),
+      radial-gradient(circle at 50% 94%, rgba(254, 243, 199, 0.05), transparent 45%);
+  }
+  42% {
+    opacity: 0.72;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(254, 243, 199, 0.32), rgba(245, 158, 11, 0.11) 32%, transparent 65%),
+      radial-gradient(circle at 50% 94%, rgba(254, 243, 199, 0.03), transparent 40%);
+  }
+  46% {
+    opacity: 1;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(254, 243, 199, 0.62), rgba(245, 158, 11, 0.26) 40%, transparent 74%),
+      radial-gradient(circle at 50% 94%, rgba(254, 243, 199, 0.16), transparent 52%);
+  }
+  78% {
+    opacity: 0.86;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(254, 243, 199, 0.45), rgba(245, 158, 11, 0.17) 35%, transparent 68%),
+      radial-gradient(circle at 50% 94%, rgba(254, 243, 199, 0.08), transparent 48%);
+  }
+}
+
+body.welt-keller::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  animation: kellerFlackern 5.5s ease-in-out infinite;
+}
+
+
+/*
 body.welt-keller::after {
   content: "";
   position: fixed;
@@ -193,7 +233,7 @@ body.welt-keller::after {
     rgba(245, 158, 11, 0.20) 36%,
     transparent 70%
   );
-}
+}*/
 
 /* Bühne für die Tiere */
 #krabbler-buehne {
@@ -217,3 +257,53 @@ body.welt-keller::after {
   outline: none;
 }
 
+/* Kulisse 2: Blutmond-Gewächshaus — Streben vor dem Mond + Kerzenlicht unten */
+body.welt-gewaechshaus .nebelwald-kulisse,
+body.welt-gewaechshaus .nebel-mond,
+body.welt-gewaechshaus .nebel-bank {
+  display: none !important;
+}
+
+body.welt-gewaechshaus::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    /* 1. Breite Streben: senkrechte Metall-Sprossen (jetzt vor dem Mond) */
+    repeating-linear-gradient(
+      90deg,
+      rgba(100, 116, 139, 0.44) 0 11px,
+      rgba(148, 163, 184, 0.18) 11px 16px,
+      transparent 16px 150px
+    ),
+    /* 2. Breite Streben: waagerechte Querträger (jetzt vor dem Mond) */
+    repeating-linear-gradient(
+      180deg,
+      rgba(71, 85, 105, 0.38) 0 8px,
+      transparent 24px 210px
+    ),
+    /* 3. Kerzen- / Lampenschein unten (hebt dunkle Spinnenkörper ab) */
+    radial-gradient(
+      ellipse 86% 62% at 50% 90%,
+      rgba(253, 230, 138, 0.34),
+      rgba(245, 158, 11, 0.14) 55%,
+      transparent 82%
+    ),
+    /* 4. Blutmond oben rechts (liegt jetzt hinter den Streben) */
+    radial-gradient(
+      circle at 80% 18%,
+      rgba(255, 228, 230, 0.92) 0 34px,
+      rgba(225, 29, 72, 0.78) 35px 62px,
+      rgba(159, 18, 57, 0.24) 63px 140px,
+      transparent 141px
+    ),
+    /* 5. Grundton (moosiges Graugrün statt Tiefschwarz) */
+    linear-gradient(
+      180deg,
+      rgba(30, 48, 46, 0.84) 0%,
+      rgba(39, 54, 52, 0.82) 55%,
+      rgba(48, 44, 38, 0.86) 100%
+    );
+}

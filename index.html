@@ -13,9 +13,9 @@
   <!-- Sichtbarer Hauptbereich (z-index: 1 liegt über Kulissen [0] und unter Bühne [1000]) -->
   <main id="app" class="zoo-inhalt">
     <header class="zoo-kopf">
-      <h1>🕷️ Arachnia – Schatten &amp; Netze</h1>
+      <h1>🕷️ Arachnia – &amp; Grusel</h1>
       <p class="zoo-untertitel">
-        Separates Spin-off für Spinnen, Skorpione &amp; nächtliche Wesen.
+        Zoo-Spin-off für Spinnen, Skorpione &amp; nächtliche Wesen. Experimentierversion.
       </p>
 
       <!-- Steuerleiste: Kulisse wählen, Gruppe starten, alles aufräumen -->
@@ -25,6 +25,7 @@
           <option value="keller">💡 Flackernder Keller</option>
           <option value="nebelwald">🌫️ Nebelwald</option>
           <option value="uvlabor">🟣 Schwarzlicht-Labor</option>
+          <option value="gewaechshaus">🌕🏡 Blutmond-Gewächshaus</option>
         </select>
 
         <label for="gruppen-auswahl">Gruppe:</label>
@@ -58,6 +59,7 @@
          klasse    = CSS-Klasse auf <body> (null = Basis-Zustand ohne Extra)
          ------------------------------------------------------------------- */
       window.WELTEN_KONFIG = {
+        gewaechshaus:    { klasse: 'welt-gewaechshaus' },
         keller:    { klasse: 'welt-keller' },
         nebelwald: { klasse: 'welt-nebelwald' },
         uvlabor:   { klasse: 'welt-uvlabor' }
@@ -167,11 +169,21 @@
 <script src="kulisse-keller.js"></script>
 <script src="kulisse-nebelwald.js"></script>
 
+<!--<script src="tier.js"></script>
+<script src="tierplus.js"></script>
+-->
+<script src="tier-spinne.js"></script>
 <script src="tier-draufsicht-spinne.js"></script>
+<script src="xtier-kugelspinne.js"></script>
+<script src="xtier-kreuzspinne.js"></script>
+<script src="xtier-spinne.js"></script>
+<script src="tier-draufsicht-spinneabc.js"></script>
 <script src="tier-draufsicht-spinne0.js"></script>
 <script src="tier-draufsicht-spinneX.js"></script>
 <script src="tier-schwarze-witwe.js"></script>
 <script src="tier-vogelspinne.js"></script>
+<script src="tier-draufsicht-spinneabc.js"></script>
+<script src="tier-draufsicht-miniskorpion.js"></script>
 
 
   <script src="floating-menu.js"></script>
