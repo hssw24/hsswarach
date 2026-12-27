@@ -13,19 +13,13 @@ window.KrabblerTiere = window.KrabblerTiere || [];
     panikTempo: 400,
     spezialChance: 0.30, // 30% Wahrscheinlichkeit nach einer Pause, dass sie sich abseilt
 
-    //name: 'Kreuzspinne',
-    //groesse: 50,
-    //tempo: 95,
-    //panikTempo: 380,
-    //spezialChance: 0.35, // Seilt sich als klassische Netzspinne gerne mal ab
-
     anzahl: 10,
     panikDauerMs: 1350,
     panikRadiusPx: 310,
     draufsicht: true,
     modus: 'wander',
 
-    // NEU: Ablauf beim Starten über Kachel oder Gruppe
+    // Ablauf beim Starten über Kachel oder Gruppe
     scrollVorStart: true,        // Sanft in den freien Bereich unten scrollen
     scrollPufferPx: 260,         // Höhe des freien Puffer-Bereichs am Seitenende
     startVerzoegerungMs: 550,    // Verzögerung nach dem Scroll-Impuls (0 = sofort)
@@ -41,7 +35,7 @@ window.KrabblerTiere = window.KrabblerTiere || [];
   var STYLE_ID = 'draufsicht-spinne-styles';
 
   /* =====================================================================
-     2. STYLES [FIX: Bein-Farbe nicht überschreiben, damit Kreuzspinne bleibt]
+     2. STYLES
      ===================================================================== */
   function stylesEinfuegen() {
     if (document.getElementById(STYLE_ID)) return;
@@ -72,7 +66,6 @@ window.KrabblerTiere = window.KrabblerTiere || [];
       '.krabbler-schreck .topspinne-beine-b {',
       '  animation-duration: 0.07s;',
       '}',
-      /* [FIX ALARM] Leichter Schein um das Tier beim Antippen */
       '.topspinne-alarm .krabbler-svg-wrap {',
       '  filter: drop-shadow(0 0 8px var(--tier-akzent, #ef4444));',
       '}'
@@ -81,31 +74,27 @@ window.KrabblerTiere = window.KrabblerTiere || [];
   }
 
   /* =====================================================================
-     3. SVG [FIX: nur die beiden <g>-Klassen an die Animation angepasst]
+     3. SVG
      ===================================================================== */
   var spinneSvg = [
-`
-        <svg viewBox="0 0 100 100" width="100%" height="100%">
-            <!-- [FIX BEINE] statt bein-gruppe-1 jetzt topspinne-beine-a -->
-            <g class="topspinne-beine-a" stroke="#1a1a1a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="45,42 22,22 12,6" />
-                <polyline points="55,45 84,35 95,22" />
-                <polyline points="45,50 16,58 6,74" />
-                <polyline points="55,53 78,76 86,95" />
-            </g>
-            <!-- [FIX BEINE] statt bein-gruppe-2 jetzt topspinne-beine-b -->
-            <g class="topspinne-beine-b" stroke="#1a1a1a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="55,42 78,22 88,6" />
-                <polyline points="45,45 16,35 5,22" />
-                <polyline points="55,50 84,58 94,74" />
-                <polyline points="45,53 22,76 14,95" />
-            </g>
-            <path d="M 46 33 Q 42 22 45 17 M 54 33 Q 58 22 55 17" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round" />
-            <circle cx="50" cy="43" r="9" fill="#1a1a1a" />
-            <ellipse cx="50" cy="66" rx="13" ry="17" fill="#111111" />
-            <polygon points="46,61 54,61 50,66 54,71 46,71 50,66" fill="#cc1111" />
-        </svg>
-    `
+    '<svg viewBox="0 0 100 100" width="100%" height="100%">',
+    '  <g class="topspinne-beine-a" stroke="#1a1a1a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">',
+    '    <polyline points="45,42 22,22 12,6" />',
+    '    <polyline points="55,45 84,35 95,22" />',
+    '    <polyline points="45,50 16,58 6,74" />',
+    '    <polyline points="55,53 78,76 86,95" />',
+    '  </g>',
+    '  <g class="topspinne-beine-b" stroke="#1a1a1a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">',
+    '    <polyline points="55,42 78,22 88,6" />',
+    '    <polyline points="45,45 16,35 5,22" />',
+    '    <polyline points="55,50 84,58 94,74" />',
+    '    <polyline points="45,53 22,76 14,95" />',
+    '  </g>',
+    '  <path d="M 46 33 Q 42 22 45 17 M 54 33 Q 58 22 55 17" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round" />',
+    '  <circle cx="50" cy="43" r="9" fill="#1a1a1a" />',
+    '  <ellipse cx="50" cy="66" rx="13" ry="17" fill="#111111" />',
+    '  <polygon points="46,61 54,61 50,66 54,71 46,71 50,66" fill="#cc1111" />',
+    '</svg>'
   ].join('');
 
   stylesEinfuegen();
@@ -118,6 +107,7 @@ window.KrabblerTiere = window.KrabblerTiere || [];
     panikTempo: KONFIG.panikTempo,
     panikDauerMs: KONFIG.panikDauerMs,
     panikRadiusPx: KONFIG.panikRadiusPx,
+    spezialChance: KONFIG.spezialChance, // [FIX 1] Chance an die Engine durchreichen
     draufsicht: KONFIG.draufsicht,
     modus: KONFIG.modus,
     scrollVorStart: KONFIG.scrollVorStart,
@@ -126,7 +116,6 @@ window.KrabblerTiere = window.KrabblerTiere || [];
     variantenFarben: KONFIG.variantenFarben,
     svg: spinneSvg,
 
-    /* [FIX STRUKTUR] spezialAktion gehört in das Push-Objekt (nicht frei dazwischen) */
     spezialAktion: function (ctx) {
       var krabbler = ctx.krabbler || ctx.el;
       var krabblerInner = ctx.krabblerInner || (krabbler && krabbler.querySelector('.krabbler-svg-wrap'));
@@ -156,7 +145,7 @@ window.KrabblerTiere = window.KrabblerTiere || [];
       faden.style.top = fadenStartY + 'px';
       faden.style.width = '1.5px';
       faden.style.height = '0px';
-      faden.style.background = 'rgba(120, 120, 120, 0.55)';
+      faden.style.background = 'rgba(226, 232, 240, 0.65)';
       faden.style.pointerEvents = 'none';
       stage.insertBefore(faden, krabbler);
 
@@ -168,18 +157,30 @@ window.KrabblerTiere = window.KrabblerTiere || [];
       var abgebrochen = false;
       var animId = null;
 
+      function aufraeumen() {
+        faden.remove();
+        krabbler.classList.remove('laeuft', 'krabbler-schreck');
+        if (krabblerInner) {
+          krabblerInner.style.transition = '';
+          krabblerInner.style.transform = '';
+        }
+      }
+
+      // [FIX 2] Auch pointerdown abfangen, weil die neue Engine darauf reagiert
       function panikAbbruch() {
+        if (abgebrochen) return;
         abgebrochen = true;
         if (animId) cancelAnimationFrame(animId);
-        faden.remove();
-        krabbler.classList.remove('laeuft');
+        aufraeumen();
+        if (typeof ctx.fertig === 'function') ctx.fertig();
       }
+      krabbler.addEventListener('pointerdown', panikAbbruch, { once: true });
       krabbler.addEventListener('mousedown', panikAbbruch, { once: true });
       krabbler.addEventListener('touchstart', panikAbbruch, { once: true });
 
       function gleite(vonY, nachY, dauerMs, callback) {
         var startZeit = null;
-        krabbler.classList.add('laeuft');
+        krabbler.classList.add('laeuft', 'krabbler-schreck');
 
         function step(zeit) {
           if (abgebrochen) return;
@@ -194,7 +195,7 @@ window.KrabblerTiere = window.KrabblerTiere || [];
           if (p < 1) {
             animId = requestAnimationFrame(step);
           } else {
-            krabbler.classList.remove('laeuft');
+            krabbler.classList.remove('laeuft', 'krabbler-schreck');
             if (callback) callback();
           }
         }
@@ -213,7 +214,8 @@ window.KrabblerTiere = window.KrabblerTiere || [];
             setTimeout(function () {
               if (abgebrochen) return;
               gleite(zielY, startY, 1500, function () {
-                faden.remove();
+                aufraeumen();
+                krabbler.removeEventListener('pointerdown', panikAbbruch);
                 krabbler.removeEventListener('mousedown', panikAbbruch);
                 krabbler.removeEventListener('touchstart', panikAbbruch);
                 if (typeof ctx.fertig === 'function') ctx.fertig();
@@ -233,3 +235,4 @@ window.KrabblerTiere = window.KrabblerTiere || [];
     }
   });
 })();
+
